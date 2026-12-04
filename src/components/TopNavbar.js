@@ -27,6 +27,80 @@ const MoonIcon = () => (
   </svg>
 );
 
+const SocialIcons = () => (
+  <div className="apple-social-icons" role="group" aria-label="Social profiles">
+    <a
+      className="apple-social-icon"
+      aria-label="LinkedIn (opens in a new tab)"
+      data-tooltip="LinkedIn"
+      href="https://www.linkedin.com/in/riclopezh/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M20.45 20.45h-3.55v-5.56c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.66H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31ZM5.36 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.58V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"
+        />
+      </svg>
+    </a>
+    <a
+      className="apple-social-icon"
+      aria-label="Send email to ric.lohern@gmail.com"
+      data-tooltip="Email"
+      href="mailto:ric.lohern@gmail.com"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+    </a>
+    <a
+      className="apple-social-icon"
+      aria-label="Instagram (opens in a new tab)"
+      data-tooltip="Instagram"
+      href="https://www.instagram.com/riclopezh/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+      </svg>
+    </a>
+    <span
+      className="apple-social-icon"
+      role="img"
+      aria-label="X"
+      data-tooltip="X"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.47L5.5 22H2.36l7.25-8.29L1.8 2h6.4l4.43 6.94L18.9 2Zm-1.1 18h1.73L7.27 3.88H5.4L17.8 20Z"
+        />
+      </svg>
+    </span>
+  </div>
+);
+
 /**
  * Sticky Apple-style translucent navigation bar with scroll-spy and theme switch.
  */
@@ -118,7 +192,6 @@ const TopNavbar = ({
         <a
           href={`#${sections[0]?.id || "resume"}`}
           className="apple-navbar__brand"
-          onClick={() => setActiveSection(sections[0]?.id || "resume")}
           aria-label={`${brandName} — scroll to top`}
         >
           <span className="apple-navbar__brand-dot" aria-hidden="true" />
@@ -148,7 +221,6 @@ const TopNavbar = ({
                 href={`#${section.id}`}
                 className={`apple-navbar__link${isActive ? " is-active" : ""}`}
                 aria-current={isActive ? "location" : undefined}
-                onClick={() => setActiveSection(section.id)}
               >
                 {section.label}
               </a>
@@ -157,6 +229,7 @@ const TopNavbar = ({
         </nav>
 
         <div className="apple-navbar__actions">
+          <SocialIcons />
           <button
             type="button"
             role="switch"

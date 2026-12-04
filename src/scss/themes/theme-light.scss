@@ -9,5 +9,9 @@ body[data-theme="light"] {
   --apple-elevated-shadow-hover: 0 14px 34px rgba(24, 35, 52, 0.16),
     0 4px 10px rgba(24, 35, 52, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.78);
   --apple-soft-border: rgba(35, 48, 66, 0.12);
+  --apple-control-shadow: 0 2px 7px rgba(24, 35, 52, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --apple-control-shadow-hover: 0 4px 12px rgba(24, 35, 52, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   background-color: var(--resume-surface-bg);
 }

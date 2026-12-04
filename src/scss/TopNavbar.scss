@@ -162,9 +162,10 @@
     z-index: 2;
     display: inline-flex;
     align-items: center;
+    gap: 8px;
   }
 
-  @media (max-width: 576px) {
+  @media (max-width: 700px) {
     height: 56px;
     padding: 0 14px;
 
@@ -179,15 +180,23 @@
       padding: 4px 6px;
     }
 
+    &__brand-text {
+      display: none;
+    }
+
     &__link {
-      padding: 5px 12px;
-      font-size: 1.25rem;
+      padding: 5px 8px;
+      font-size: 1.2rem;
+    }
+
+    &__actions {
+      gap: 6px;
     }
   }
 
   @media (max-width: 430px) {
-    &__brand-text {
-      display: none;
+    &__actions {
+      gap: 4px;
     }
 
     &__inner {
@@ -204,16 +213,182 @@
       font-size: 1.15rem;
     }
   }
+
+  @media (max-width: 390px) {
+    &__brand {
+      display: none;
+    }
+
+    &__link {
+      padding: 4px 4px;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+.apple-social-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--apple-control-height);
+  box-sizing: border-box;
+  padding: 3px;
+  border: 1px solid var(--apple-soft-border);
+  border-radius: 999px;
+  color: rgba(29, 29, 31, 0.72);
+  background: rgba(118, 118, 128, 0.08);
+  -webkit-backdrop-filter: saturate(180%) blur(var(--apple-surface-blur));
+  backdrop-filter: saturate(180%) blur(var(--apple-surface-blur));
+  box-shadow: var(--apple-control-shadow);
+
+  .apple-social-icon {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    color: inherit;
+    text-decoration: none;
+    transition: color 220ms var(--apple-easing),
+      background-color 220ms var(--apple-easing),
+      box-shadow 220ms var(--apple-easing), transform 220ms var(--apple-easing);
+
+    &[href] {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    @media (hover: hover) {
+      &[data-tooltip]:hover {
+        color: var(--theme-color);
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--apple-control-shadow-hover);
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+    }
+
+    &[href]:active {
+      transform: scale(0.94);
+    }
+
+    &[href]:focus-visible {
+      outline: none;
+      color: var(--theme-color);
+      box-shadow: 0 0 0 2px var(--theme-color);
+    }
+
+    &[data-tooltip]::after {
+      position: absolute;
+      top: calc(100% + 9px);
+      left: 50%;
+      z-index: 1100;
+      padding: 6px 9px;
+      border: 1px solid var(--apple-soft-border);
+      border-radius: 8px;
+      color: var(--text-color);
+      background: rgba(250, 250, 252, 0.9);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      box-shadow: var(--apple-control-shadow);
+      content: attr(data-tooltip);
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -3px);
+      transition: opacity 180ms var(--apple-easing),
+        transform 180ms var(--apple-easing);
+    }
+
+    @media (hover: hover) {
+      &[data-tooltip]:hover::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    &[data-tooltip]:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+body[data-theme="dark"] .apple-social-icons {
+  border-color: var(--apple-soft-border);
+  color: rgba(245, 245, 247, 0.76);
+  background: rgba(118, 118, 128, 0.18);
+
+  @media (hover: hover) {
+    .apple-social-icon[data-tooltip]:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .apple-social-icon[data-tooltip]::after {
+    background: rgba(42, 42, 44, 0.94);
+  }
+}
+
+@media (max-width: 700px) {
+  .apple-social-icons {
+    gap: 1px;
+    padding: 2px;
+
+    .apple-social-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+@media (max-width: 430px) {
+  .apple-social-icons .apple-social-icon {
+    width: 20px;
+    height: 22px;
+  }
+
+  .apple-social-icons svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 390px) {
+  .apple-social-icons .apple-social-icon {
+    width: 16px;
+  }
 }
 
 .apple-theme-switch {
   position: relative;
-  width: 50px;
-  height: 28px;
-  padding: 2px;
+  width: 62px;
+  height: var(--apple-control-height);
+  padding: 3px;
+  box-sizing: border-box;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--apple-soft-border);
   background: rgba(118, 118, 128, 0.18);
+  -webkit-backdrop-filter: saturate(180%) blur(var(--apple-surface-blur));
+  backdrop-filter: saturate(180%) blur(var(--apple-surface-blur));
+  box-shadow: var(--apple-control-shadow);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -222,10 +397,11 @@
   align-items: center;
   flex-shrink: 0;
   transition: background-color 280ms var(--apple-easing),
-    border-color 280ms var(--apple-easing);
+    border-color 280ms var(--apple-easing), box-shadow 280ms var(--apple-easing);
 
   &:hover {
     background: rgba(118, 118, 128, 0.26);
+    box-shadow: var(--apple-control-shadow-hover);
   }
 
   &:focus-visible {
@@ -234,8 +410,8 @@
   }
 
   &__thumb {
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: #ffffff;
     color: #f59e0b;
@@ -243,7 +419,7 @@
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--apple-control-shadow);
     transform: translateX(0);
     transition: transform 320ms var(--apple-easing),
       background-color 280ms var(--apple-easing), color 280ms var(--apple-easing);
@@ -262,9 +438,62 @@
     }
 
     .apple-theme-switch__thumb {
-      transform: translateX(22px);
+      transform: translateX(26px);
       background: #1c1c1e;
       color: #f5f5f7;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .apple-theme-switch {
+    width: 54px;
+    padding: 2px;
+
+    &__thumb {
+      width: 24px;
+      height: 24px;
+    }
+
+    &.is-dark .apple-theme-switch__thumb {
+      transform: translateX(24px);
+    }
+  }
+}
+
+@media (max-width: 430px) {
+  .apple-social-icons {
+    height: var(--apple-control-height);
+  }
+
+  .apple-theme-switch {
+    width: 50px;
+    height: var(--apple-control-height);
+    padding: 2px;
+
+    &__thumb {
+      width: 22px;
+      height: 22px;
+    }
+
+    &.is-dark .apple-theme-switch__thumb {
+      transform: translateX(22px);
+    }
+  }
+}
+
+@media (max-width: 390px) {
+  .apple-theme-switch {
+    width: 46px;
+    height: var(--apple-control-height);
+
+    &__thumb {
+      width: 20px;
+      height: 20px;
+    }
+
+    &.is-dark .apple-theme-switch__thumb {
+      transform: translateX(20px);
     }
   }
 }

@@ -3,6 +3,9 @@
 
 :root {
   --apple-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --apple-surface-radius: 20px;
+  --apple-surface-blur: 20px;
+  --apple-control-height: 36px;
   --theme-color: #0071e3;
   --theme-hover-color: #0077ed;
   --text-color: #1d1d1f;
@@ -80,10 +83,10 @@ body {
 
 .pdf-frame {
   padding: 10px;
-  border-radius: 14px;
+  border-radius: var(--apple-surface-radius);
   background: rgba(255, 255, 255, 0.24);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
-  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(var(--apple-surface-blur));
+  backdrop-filter: saturate(180%) blur(var(--apple-surface-blur));
   border: 1px solid var(--apple-soft-border);
   box-shadow: var(--apple-elevated-shadow);
 }
