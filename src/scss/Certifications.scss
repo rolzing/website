@@ -3,28 +3,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 8px;
     position: relative;
-
-    @media (max-width: 768px) {
-      gap: 12px;
-    }
-
-    @media (max-width: 480px) {
-      gap: 8px;
-    }
   }
 
   .carousel-button {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: rgba(255, 255, 255, 0.85);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
     backdrop-filter: saturate(180%) blur(16px);
     color: #1d1d1f;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--apple-elevated-shadow);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -35,12 +27,15 @@
     -webkit-user-select: none;
     touch-action: manipulation;
     transition: transform 260ms var(--apple-easing),
-      background-color 260ms var(--apple-easing), box-shadow 260ms var(--apple-easing);
+      background-color 260ms var(--apple-easing),
+      box-shadow 260ms var(--apple-easing);
 
-    &:hover {
-      background: #ffffff;
-      transform: scale(1.06);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    @media (hover: hover) {
+      &:hover {
+        background: #ffffff;
+        transform: scale(1.06);
+        box-shadow: var(--apple-elevated-shadow-hover);
+      }
     }
 
     &:active {
@@ -50,11 +45,6 @@
     &:focus-visible {
       outline: none;
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.35);
-    }
-
-    @media (max-width: 480px) {
-      width: 38px;
-      height: 38px;
     }
   }
 
@@ -77,19 +67,29 @@
     display: flex;
     justify-content: center;
     cursor: pointer;
-    border-radius: 14px;
+    box-sizing: border-box;
+    padding: 6px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--apple-soft-border);
+    background: rgba(255, 255, 255, 0.45);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
     backdrop-filter: saturate(180%) blur(18px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--apple-elevated-shadow);
     transition: transform 320ms var(--apple-easing),
       box-shadow 320ms var(--apple-easing);
 
-    &:hover {
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-      transform: scale(1.015);
+    .react-pdf__Page {
+      overflow: hidden;
+      border-radius: 9px;
+      box-shadow: 0 3px 12px rgba(15, 25, 40, 0.14);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: var(--apple-elevated-shadow-hover);
+        transform: scale(1.015);
+      }
     }
 
     &:active {
@@ -99,12 +99,6 @@
     &:focus-visible {
       outline: none;
       box-shadow: 0 0 0 3px var(--theme-color);
-    }
-
-    @media (max-width: 480px) {
-      &:hover {
-        transform: none;
-      }
     }
   }
 
@@ -147,16 +141,50 @@
   }
 }
 
+@media (min-width: 481px) {
+  #certifications {
+    .carousel-container {
+      gap: 12px;
+    }
+
+    .carousel-button {
+      width: 42px;
+      height: 42px;
+    }
+
+    .certification-preview {
+      padding: 9px;
+    }
+  }
+}
+
+@media (min-width: 769px) {
+  #certifications {
+    .carousel-container {
+      gap: 20px;
+    }
+
+    .carousel-button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .certification-preview {
+      padding: 12px;
+    }
+  }
+}
+
 body[data-theme="dark"] #certifications {
   .carousel-button {
     background: rgba(58, 58, 60, 0.85);
     border-color: rgba(255, 255, 255, 0.14);
     color: #f5f5f7;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    box-shadow: var(--apple-elevated-shadow);
 
     &:hover {
       background: rgba(72, 72, 74, 0.95);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+      box-shadow: var(--apple-elevated-shadow-hover);
     }
 
     &:focus-visible {
@@ -165,8 +193,13 @@ body[data-theme="dark"] #certifications {
   }
 
   .certification-preview {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(58, 58, 60, 0.4);
+    border-color: var(--apple-soft-border);
+    background: rgba(47, 47, 50, 0.64);
+    box-shadow: var(--apple-elevated-shadow);
+
+    .react-pdf__Page {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+    }
   }
 }
 
@@ -178,12 +211,12 @@ body[data-theme="dark"] #certifications {
     background: rgba(255, 255, 255, 0.96);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--apple-elevated-shadow);
   }
 
   &__body {
     position: relative;
-    padding: 48px 24px 24px;
+    padding: 42px 12px 16px;
     display: flex;
     justify-content: center;
   }
@@ -198,6 +231,8 @@ body[data-theme="dark"] #certifications {
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: rgba(118, 118, 128, 0.14);
+    box-shadow: 0 2px 8px rgba(20, 30, 45, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
     backdrop-filter: saturate(180%) blur(16px);
     color: #1d1d1f;
@@ -233,6 +268,9 @@ body[data-theme="dark"] .certification-modal {
     border-color: rgba(255, 255, 255, 0.12);
     background: rgba(118, 118, 128, 0.3);
     color: #f5f5f7;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38),
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
     &:hover {
       background: rgba(118, 118, 128, 0.45);
@@ -240,6 +278,18 @@ body[data-theme="dark"] .certification-modal {
 
     &:focus-visible {
       box-shadow: 0 0 0 2px #0a84ff;
+    }
+  }
+}
+
+@media (min-width: 577px) {
+  .certification-modal {
+    .modal-content {
+      border-radius: 20px;
+    }
+
+    &__body {
+      padding: 48px 24px 24px;
     }
   }
 }

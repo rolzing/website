@@ -79,17 +79,23 @@ body {
 }
 
 .pdf-frame {
-  padding: 18px;
+  padding: 10px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.24);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   backdrop-filter: saturate(180%) blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--apple-soft-border);
+  box-shadow: var(--apple-elevated-shadow);
 }
 
 body[data-theme="dark"] .pdf-frame {
   background: rgba(58, 58, 60, 0.35);
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--apple-soft-border);
+}
+
+body[data-theme="dark"] .pdf-frame .react-pdf__Page {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .pdf-frame .react-pdf__Document {
@@ -106,9 +112,9 @@ body[data-theme="dark"] .pdf-frame {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
 }
 
-@media (max-width: 576px) {
+@media (min-width: 577px) {
   .pdf-frame {
-    padding: 10px;
+    padding: 18px;
   }
 }
 

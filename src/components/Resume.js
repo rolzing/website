@@ -31,7 +31,7 @@ const DownloadCvButton = () => (
     className="apple-cta-btn"
   >
     <DownloadIcon />
-    <span>Download CV</span>
+    <span>Download</span>
   </a>
 );
 
@@ -67,7 +67,16 @@ const Resume = () => {
                   >
                     <Page
                       pageNumber={1}
-                      width={Math.max(280, Math.min(width || 600, 900))}
+                      width={Math.max(
+                        width <= 576 ? 200 : 280,
+                        Math.min(
+                          Math.max(
+                            0,
+                            (width || 600) - (width <= 576 ? 20 : 36),
+                          ),
+                          900,
+                        ),
+                      )}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
                     />

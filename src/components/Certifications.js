@@ -117,7 +117,11 @@ const Certifications = () => {
                             width={Math.max(
                               isSmallPhone ? 160 : isMobile ? 200 : 280,
                               Math.min(
-                                width || 500,
+                                Math.max(
+                                  0,
+                                  (width || 500) -
+                                    (width <= 480 ? 12 : width <= 768 ? 18 : 24)
+                                ),
                                 isSmallPhone ? 280 : isMobile ? 350 : 700
                               )
                             )}
