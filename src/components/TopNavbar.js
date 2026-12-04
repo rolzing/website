@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useState, useRef } from "react";
 import "../scss/TopNavbar.scss";
 
 const DEFAULT_SECTIONS = [
@@ -37,8 +37,10 @@ const TopNavbar = ({
   onToggleTheme,
 }) => {
   const navbarRef = useRef(null);
+  const linksRef = useRef({});
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState(sections[0]?.id || "");
+  const [activeIndicator, setActiveIndicator] = useState({ left: 0, width: 0 });
   const isDark = theme === "dark";
 
   useEffect(() => {
@@ -91,20 +93,21 @@ const TopNavbar = ({
     };
   }, [sections]);
 
-  const scrollToTarget = useCallback((event, targetId) => {
-    const target = document.getElementById(targetId);
-    if (!target) return;
+  useLayoutEffect(() => {
+    const syncActiveIndicator = () => {
+      const activeLink = linksRef.current[activeSection];
+      if (!activeLink) return;
 
-    event.preventDefault();
-    const navHeight = navbarRef.current ? navbarRef.current.offsetHeight : 60;
-    const targetTop = Math.max(
-      0,
-      target.getBoundingClientRect().top + window.scrollY - navHeight
-    );
+      setActiveIndicator({
+        left: activeLink.offsetLeft,
+        width: activeLink.offsetWidth,
+      });
+    };
 
-    window.scrollTo({ top: targetTop, behavior: "smooth" });
-    setActiveSection(targetId);
-  }, []);
+    syncActiveIndicator();
+    window.addEventListener("resize", syncActiveIndicator);
+    return () => window.removeEventListener("resize", syncActiveIndicator);
+  }, [activeSection, sections]);
 
   return (
     <div
@@ -115,23 +118,37 @@ const TopNavbar = ({
         <a
           href={`#${sections[0]?.id || "resume"}`}
           className="apple-navbar__brand"
-          onClick={(e) => scrollToTarget(e, sections[0]?.id || "resume")}
+          onClick={() => setActiveSection(sections[0]?.id || "resume")}
           aria-label={`${brandName} — scroll to top`}
         >
           <span className="apple-navbar__brand-dot" aria-hidden="true" />
           <span className="apple-navbar__brand-text">{brandName}</span>
         </a>
 
-        <nav className="apple-navbar__segments" aria-label="Primary sections">
+        <nav
+          className="apple-navbar__segments"
+          aria-label="Primary sections"
+        >
+          <span
+            className="apple-navbar__active-indicator"
+            aria-hidden="true"
+            style={{
+              width: `${activeIndicator.width}px`,
+              transform: `translateX(${activeIndicator.left}px)`,
+            }}
+          />
           {sections.map((section) => {
             const isActive = activeSection === section.id;
             return (
               <a
                 key={section.id}
+                ref={(element) => {
+                  linksRef.current[section.id] = element;
+                }}
                 href={`#${section.id}`}
                 className={`apple-navbar__link${isActive ? " is-active" : ""}`}
                 aria-current={isActive ? "location" : undefined}
-                onClick={(e) => scrollToTarget(e, section.id)}
+                onClick={() => setActiveSection(section.id)}
               >
                 {section.label}
               </a>

@@ -34,8 +34,8 @@
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
-    transition: transform 180ms cubic-bezier(0.25, 0.1, 0.25, 1),
-      background-color 180ms ease, box-shadow 180ms ease;
+    transition: transform 260ms var(--apple-easing),
+      background-color 260ms var(--apple-easing), box-shadow 260ms var(--apple-easing);
 
     &:hover {
       background: #ffffff;
@@ -84,8 +84,8 @@
     -webkit-backdrop-filter: saturate(180%) blur(18px);
     backdrop-filter: saturate(180%) blur(18px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-    transition: transform 220ms cubic-bezier(0.25, 0.1, 0.25, 1),
-      box-shadow 220ms ease;
+    transition: transform 320ms var(--apple-easing),
+      box-shadow 320ms var(--apple-easing);
 
     &:hover {
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
@@ -123,9 +123,12 @@
       border-radius: 999px;
       border: none;
       background: rgba(118, 118, 128, 0.35);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      backdrop-filter: saturate(180%) blur(12px);
       cursor: pointer;
-      transition: width 220ms ease, background-color 220ms ease,
-        transform 180ms ease;
+      transition: width 280ms var(--apple-easing),
+        background-color 280ms var(--apple-easing),
+        transform 280ms var(--apple-easing), box-shadow 280ms var(--apple-easing);
 
       &.active {
         width: 22px;
@@ -134,6 +137,11 @@
 
       &:hover {
         transform: scale(1.15);
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.32);
       }
     }
   }
@@ -190,12 +198,15 @@ body[data-theme="dark"] #certifications {
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: rgba(118, 118, 128, 0.14);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
     color: #1d1d1f;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 180ms ease, transform 150ms ease;
+    transition: background-color 240ms var(--apple-easing),
+      transform 240ms var(--apple-easing);
 
     &:hover {
       background: rgba(118, 118, 128, 0.24);

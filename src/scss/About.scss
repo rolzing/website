@@ -37,6 +37,12 @@
 }
 
 .about-card {
+  transition: background-color 320ms var(--apple-easing),
+    border-color 320ms var(--apple-easing), box-shadow 320ms var(--apple-easing),
+    transform 320ms var(--apple-easing);
+}
+
+.about-card {
   padding: 30px 34px 22px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 24px;

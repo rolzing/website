@@ -2,6 +2,7 @@
 @import './scss/themes/theme-light.scss';
 
 :root {
+  --apple-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
   --theme-color: #0071e3;
   --theme-hover-color: #0077ed;
   --text-color: #1d1d1f;
@@ -21,7 +22,7 @@ body {
   background-color: var(--resume-surface-bg);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  transition: background-color 220ms ease;
+  transition: background-color 280ms var(--apple-easing);
 }
 
 .app-main {
@@ -119,6 +120,9 @@ body[data-theme="dark"] .pdf-frame {
   padding: 11px 24px;
   border-radius: 999px;
   background: var(--theme-color);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
   color: #ffffff;
   font-size: 1.5rem;
   font-weight: 600;
@@ -129,8 +133,8 @@ body[data-theme="dark"] .pdf-frame {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
-  transition: background-color 180ms ease, transform 160ms ease,
-    box-shadow 180ms ease;
+  transition: background-color 240ms var(--apple-easing),
+    transform 240ms var(--apple-easing), box-shadow 240ms var(--apple-easing);
 
   &:hover {
     background: var(--theme-hover-color);
@@ -150,43 +154,17 @@ body[data-theme="dark"] .pdf-frame {
   }
 }
 
-/* Letras que siguen al cursor con zoom in/out y desvanecido */
-.cursor-letter {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  color: rgba(0, 0, 0, 0.5);
-  font-weight: 700;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-  transform: translate(-50%, -50%) scale(var(--scale-from, 1));
-  animation: cursorLetterPop 900ms ease-out forwards;
-  will-change: transform, opacity, filter;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-body[data-theme="dark"] .cursor-letter {
-  color: rgba(255, 255, 255, 0.6);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-@keyframes cursorLetterPop {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(calc(var(--scale-from, 1) * 0.6));
-    filter: blur(1px);
-  }
-  25% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(var(--scale-from, 1));
-    filter: blur(0);
-  }
-  75% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(calc((var(--scale-from, 1) + var(--scale-to, 0.4)) / 2));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(var(--scale-to, 0.4));
-    filter: blur(1px);
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
