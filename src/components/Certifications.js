@@ -72,7 +72,7 @@ const Certifications = () => {
       >
         <Row className="justify-content-center">
           <Col xs="auto">
-            <h1 className="section-title m-0">Certifications</h1>
+            <h2 className="section-title m-0">Certifications</h2>
           </Col>
         </Row>
 

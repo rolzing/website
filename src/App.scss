@@ -55,7 +55,9 @@ body {
 }
 
 #resume {
-  background: var(--resume-surface-bg);
+  background:
+    radial-gradient(ellipse at 85% 18%, rgba(10, 132, 255, 0.1), transparent 42%),
+    var(--resume-surface-bg);
   scroll-margin-top: 60px;
 
   @media (max-width: 576px) {
@@ -64,7 +66,9 @@ body {
 }
 
 #certifications {
-  background: var(--cert-surface-bg);
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(10, 132, 255, 0.09), transparent 44%),
+    var(--cert-surface-bg);
   scroll-margin-top: 60px;
   padding-bottom: 48px;
 
@@ -74,7 +78,17 @@ body {
 }
 
 .pdf-frame {
+  padding: 18px;
   border-radius: 14px;
+  background: rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+body[data-theme="dark"] .pdf-frame {
+  background: rgba(58, 58, 60, 0.35);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .pdf-frame .react-pdf__Document {
@@ -89,6 +103,12 @@ body {
   overflow: hidden;
   background: #ffffff;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+}
+
+@media (max-width: 576px) {
+  .pdf-frame {
+    padding: 10px;
+  }
 }
 
 .apple-cta-btn {

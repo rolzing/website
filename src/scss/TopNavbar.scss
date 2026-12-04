@@ -171,6 +171,20 @@
     &__brand-text {
       display: none;
     }
+
+    &__inner {
+      gap: 5px;
+    }
+
+    &__segments {
+      gap: 0;
+      padding: 2px;
+    }
+
+    &__link {
+      padding: 5px 8px;
+      font-size: 1.15rem;
+    }
   }
 }
 

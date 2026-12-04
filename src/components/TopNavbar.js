@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef } from "react";
 import "../scss/TopNavbar.scss";
 
 const DEFAULT_SECTIONS = [
+  { id: "about", label: "About" },
   { id: "resume", label: "Resume" },
   { id: "certifications", label: "Certifications" },
 ];

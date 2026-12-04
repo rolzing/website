@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import "./App.scss";
 import TopNavbar from "./components/TopNavbar";
+import About from "./components/About";
 import Resume from "./components/Resume";
 import Certifications from "./components/Certifications";
 
@@ -56,6 +57,7 @@ const App = () => {
         onToggleTheme={handleToggleTheme}
       />
       <main className="app-main">
+        <About />
         <Resume />
         <Certifications />
       </main>

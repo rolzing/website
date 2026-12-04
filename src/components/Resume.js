@@ -46,7 +46,7 @@ const Resume = () => {
       >
         <Row className="justify-content-center">
           <Col xs="auto">
-            <h1 className="section-title m-0">Resume</h1>
+            <h2 className="section-title m-0">Resume</h2>
           </Col>
         </Row>
 
