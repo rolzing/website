@@ -1,15 +1,47 @@
 import React from "react";
-import { Button, Row, Col } from "react-bootstrap";
-import { Document, Page, pdfjs } from "react-pdf";
+import { Row, Col } from "react-bootstrap";
+import { Document, Page } from "react-pdf";
 import ReactResizeDetector from "react-resize-detector";
 import resumePdf from "../Assets/RicardoLH2.pdf";
+import { PDF_DOCUMENT_OPTIONS } from "../config/pdfConfig";
 
-pdfjs.GlobalWorkerOptions.workerSrc = "//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/pdf.worker.min.js";
+const DownloadIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="17"
+    height="17"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+);
+
+const DownloadCvButton = () => (
+  <a
+    href={resumePdf}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="apple-cta-btn"
+  >
+    <DownloadIcon />
+    <span>Download CV</span>
+  </a>
+);
 
 const Resume = () => {
   return (
     <section id="resume">
-      <div className="col-md-12" style={{ paddingTop: "24px", paddingBottom: "24px" }}>
+      <div
+        className="col-md-12"
+        style={{ paddingTop: "32px", paddingBottom: "40px" }}
+      >
         <Row className="justify-content-center">
           <Col xs="auto">
             <h1 className="section-title m-0">Resume</h1>
@@ -18,18 +50,7 @@ const Resume = () => {
 
         <Row className="justify-content-center" style={{ marginTop: "24px" }}>
           <Col xs="auto">
-            <Button
-              as="a"
-              variant="info"
-              size="lg"
-              rel="noopener noreferrer"
-              target="_blank"
-              href={resumePdf}
-              className="px-4 py-3"
-              style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "0.5px" }}
-            >
-              Download CV
-            </Button>
+            <DownloadCvButton />
           </Col>
         </Row>
 
@@ -37,14 +58,11 @@ const Resume = () => {
           <Col xs={12} md={10} lg={8}>
             <ReactResizeDetector handleWidth>
               {({ width, targetRef }) => (
-                <div ref={targetRef}>
+                <div ref={targetRef} className="pdf-frame">
                   <Document
                     file={resumePdf}
                     className="d-flex justify-content-center w-100"
-                    options={{
-                      cMapUrl: "//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/cmaps/",
-                      cMapPacked: true,
-                    }}
+                    options={PDF_DOCUMENT_OPTIONS}
                   >
                     <Page
                       pageNumber={1}
@@ -61,18 +79,7 @@ const Resume = () => {
 
         <Row className="justify-content-center" style={{ marginTop: "24px" }}>
           <Col xs="auto">
-            <Button
-              as="a"
-              variant="info"
-              size="lg"
-              rel="noopener noreferrer"
-              target="_blank"
-              href={resumePdf}
-              className="px-4 py-3"
-              style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "0.5px" }}
-            >
-              Download CV
-            </Button>
+            <DownloadCvButton />
           </Col>
         </Row>
       </div>

@@ -5,16 +5,8 @@ import App from './App';
 import * as serviceWorker from './serviceWorker';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-/* GLOBAL VARIABLES */
-
-window.$primaryLanguage = 'en';
-window.$secondaryLanguage = 'pl';
-window.$primaryLanguageIconId = 'primary-lang-icon';
-window.$secondaryLanguageIconId = 'secondary-lang-icon';
-
 /**
- * initCursorLettersEffect - moved to index.js so cursor letters run globally
- * across the whole site (header, about, skills, experience, resume, footer)
+ * initCursorLettersEffect - runs globally across the viewport
  */
 function initCursorLettersEffect() {
   const root = document.body;

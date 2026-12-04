@@ -1,15 +1,34 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Row, Col } from "react-bootstrap";
-import { Document, Page, pdfjs } from "react-pdf";
+import { Document, Page } from "react-pdf";
 import ReactResizeDetector from "react-resize-detector";
 import CertificationModal from "./CertificationModal";
-import resumePdf from "../Assets/RicardoLH2.pdf";
 import ScotiabankCert1 from "../Assets/ricardo-lopez-whitebelt-cert.pdf";
+import { PDF_DOCUMENT_OPTIONS } from "../config/pdfConfig";
 
 import "../scss/Certifications.scss";
 
-pdfjs.GlobalWorkerOptions.workerSrc =
-  "//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/pdf.worker.min.js";
+const CERTIFICATIONS = [{ id: 1, pdf: ScotiabankCert1 }];
+
+const ChevronIcon = ({ direction }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {direction === "prev" ? (
+      <polyline points="15 18 9 12 15 6" />
+    ) : (
+      <polyline points="9 18 15 12 9 6" />
+    )}
+  </svg>
+);
 
 const Certifications = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -18,22 +37,18 @@ const Certifications = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [isSmallPhone, setIsSmallPhone] = useState(window.innerWidth <= 390);
 
-  const certifications = [
-    { id: 1, title: "Certificación 1", pdf: ScotiabankCert1 },
-  ];
-
   const handleWindowResize = (width) => {
     setIsMobile(width <= 768);
     setIsSmallPhone(width <= 390);
   };
 
   const handleNext = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % certifications.length);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % CERTIFICATIONS.length);
   };
 
   const handlePrev = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? certifications.length - 1 : prevIndex - 1,
+      prevIndex === 0 ? CERTIFICATIONS.length - 1 : prevIndex - 1
     );
   };
 
@@ -47,11 +62,13 @@ const Certifications = () => {
     setSelectedCertification(null);
   };
 
+  const activeCertification = CERTIFICATIONS[currentIndex];
+
   return (
     <section id="certifications">
       <div
         className="col-md-12"
-        style={{ paddingTop: "24px", paddingBottom: "24px" }}
+        style={{ paddingTop: "32px", paddingBottom: "40px" }}
       >
         <Row className="justify-content-center">
           <Col xs="auto">
@@ -59,15 +76,16 @@ const Certifications = () => {
           </Col>
         </Row>
 
-        <Row className="justify-content-center" style={{ marginTop: "48px" }}>
+        <Row className="justify-content-center" style={{ marginTop: "36px" }}>
           <Col xs={12} md={10} lg={8}>
             <div className="carousel-container">
               <button
+                type="button"
                 className="carousel-button carousel-button-prev"
                 onClick={handlePrev}
                 aria-label="Previous certification"
               >
-                &lt;
+                <ChevronIcon direction="prev" />
               </button>
 
               <div className="carousel-content">
@@ -77,26 +95,22 @@ const Certifications = () => {
                       <div
                         className="certification-preview"
                         onClick={() =>
-                          handleCertificationClick(certifications[currentIndex])
+                          handleCertificationClick(activeCertification)
                         }
                         role="button"
                         tabIndex={0}
-                        onKeyPress={(e) => {
+                        aria-label="Open certification preview"
+                        onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
-                            handleCertificationClick(
-                              certifications[currentIndex],
-                            );
+                            e.preventDefault();
+                            handleCertificationClick(activeCertification);
                           }
                         }}
                       >
                         <Document
-                          file={certifications[currentIndex].pdf}
+                          file={activeCertification.pdf}
                           className="d-flex justify-content-center w-100 h-100"
-                          options={{
-                            cMapUrl:
-                              "//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/cmaps/",
-                            cMapPacked: true,
-                          }}
+                          options={PDF_DOCUMENT_OPTIONS}
                         >
                           <Page
                             pageNumber={1}
@@ -104,42 +118,45 @@ const Certifications = () => {
                               isSmallPhone ? 160 : isMobile ? 200 : 280,
                               Math.min(
                                 width || 500,
-                                isSmallPhone ? 280 : isMobile ? 350 : 700,
-                              ),
+                                isSmallPhone ? 280 : isMobile ? 350 : 700
+                              )
                             )}
                             renderTextLayer={false}
                             renderAnnotationLayer={false}
                           />
                         </Document>
                       </div>
-                      <p className="certification-title">
-                        {certifications[currentIndex].title}
-                      </p>
                     </div>
                   )}
                 </ReactResizeDetector>
               </div>
 
               <button
+                type="button"
                 className="carousel-button carousel-button-next"
                 onClick={handleNext}
                 aria-label="Next certification"
               >
-                &gt;
+                <ChevronIcon direction="next" />
               </button>
             </div>
 
-            <div className="carousel-indicators" style={{ marginTop: "20px" }}>
-              {certifications.map((_, index) => (
-                <button
-                  key={index}
-                  className={`indicator ${index === currentIndex ? "active" : ""}`}
-                  onClick={() => setCurrentIndex(index)}
-                  aria-label={`Go to certification ${index + 1}`}
-                  aria-current={index === currentIndex ? "true" : "false"}
-                />
-              ))}
-            </div>
+            {CERTIFICATIONS.length > 1 && (
+              <div className="cert-carousel-indicators">
+                {CERTIFICATIONS.map((cert, index) => (
+                  <button
+                    key={cert.id}
+                    type="button"
+                    className={`indicator${
+                      index === currentIndex ? " active" : ""
+                    }`}
+                    onClick={() => setCurrentIndex(index)}
+                    aria-label={`Go to certification ${index + 1}`}
+                    aria-current={index === currentIndex ? "true" : "false"}
+                  />
+                ))}
+              </div>
+            )}
           </Col>
         </Row>
       </div>
@@ -148,7 +165,6 @@ const Certifications = () => {
         show={showModal}
         onHide={handleCloseModal}
         pdfFile={selectedCertification?.pdf}
-        title={selectedCertification?.title}
       />
     </section>
   );
