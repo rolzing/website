@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { Row, Col } from "react-bootstrap";
 import { Document, Page } from "react-pdf";
 import ReactResizeDetector from "react-resize-detector";
-import resumePdf from "../Assets/RicardoLH2.pdf";
+import resumePdf from "../Assets/Ricardo-Lopez-Resume.pdf";
 import { PDF_DOCUMENT_OPTIONS } from "../config/pdfConfig";
 
 const DownloadIcon = () => (
@@ -36,6 +36,8 @@ const DownloadCvButton = () => (
 );
 
 const Resume = () => {
+  const [numPages, setNumPages] = useState(null);
+
   return (
     <section id="resume">
       <div
@@ -61,15 +63,22 @@ const Resume = () => {
                 <div ref={targetRef} className="pdf-frame">
                   <Document
                     file={resumePdf}
-                    className="d-flex justify-content-center w-100"
+                    className="d-flex flex-column justify-content-center w-100"
                     options={PDF_DOCUMENT_OPTIONS}
+                    onLoadSuccess={({ numPages: total }) =>
+                      setNumPages(total)
+                    }
+                    loading=""
                   >
-                    <Page
-                      pageNumber={1}
-                      width={Math.max(280, Math.min(width || 600, 900))}
-                      renderTextLayer={false}
-                      renderAnnotationLayer={false}
-                    />
+                    {Array.from({ length: numPages || 1 }, (_, index) => (
+                      <Page
+                        key={`page-${index + 1}`}
+                        pageNumber={index + 1}
+                        width={Math.max(280, Math.min(width || 600, 900))}
+                        renderTextLayer={false}
+                        renderAnnotationLayer={false}
+                      />
+                    ))}
                   </Document>
                 </div>
               )}
