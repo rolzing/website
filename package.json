@@ -23,10 +23,10 @@
     "react-vertical-timeline-component": "^3.3.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "build:ver": "REACT_APP_VERSION=$(node -p \"require('./package.json').version\") react-scripts build",
-    "test": "react-scripts test",
+    "start": "CI=true react-scripts --openssl-legacy-provider start",
+    "build": "react-scripts --openssl-legacy-provider build",
+    "build:ver": "REACT_APP_VERSION=$(node -p \"require('./package.json').version\") react-scripts --openssl-legacy-provider build",
+    "test": "react-scripts --openssl-legacy-provider test",
     "eject": "react-scripts eject",
     "predeploy": "REACT_APP_VERSION=$(node -p \"require('./package.json').version\") npm run build",
     "deploy": "gh-pages -d build",
