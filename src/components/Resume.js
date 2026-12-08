@@ -2,7 +2,7 @@ import React from "react";
 import { Row, Col } from "react-bootstrap";
 import { Document, Page } from "react-pdf";
 import ReactResizeDetector from "react-resize-detector";
-import resumePdf from "../Assets/Ricardo-Lopez-Resume.pdf";
+import resumePdf from "../Assets/Ricardo-Lopez-Hernandez-resume.pdf";
 import { PDF_DOCUMENT_OPTIONS } from "../config/pdfConfig";
 
 const DownloadIcon = () => (
