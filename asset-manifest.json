@@ -1,27 +1,30 @@
 {
   "files": {
     "main.css": "/website/static/css/main.d79d31a3.chunk.css",
-    "main.js": "/website/static/js/main.1b9b2ad0.chunk.js",
-    "main.js.map": "/website/static/js/main.1b9b2ad0.chunk.js.map",
+    "main.js": "/website/static/js/main.ebd9d52c.chunk.js",
+    "main.js.map": "/website/static/js/main.ebd9d52c.chunk.js.map",
     "runtime-main.js": "/website/static/js/runtime-main.8b65dedb.js",
     "runtime-main.js.map": "/website/static/js/runtime-main.8b65dedb.js.map",
     "static/css/2.7f1403ef.chunk.css": "/website/static/css/2.7f1403ef.chunk.css",
-    "static/js/2.467b9d0c.chunk.js": "/website/static/js/2.467b9d0c.chunk.js",
-    "static/js/2.467b9d0c.chunk.js.map": "/website/static/js/2.467b9d0c.chunk.js.map",
+    "static/js/2.131742a6.chunk.js": "/website/static/js/2.131742a6.chunk.js",
+    "static/js/2.131742a6.chunk.js.map": "/website/static/js/2.131742a6.chunk.js.map",
     "index.html": "/website/index.html",
-    "precache-manifest.f7728b3a504270c98b170b8eae3cee06.js": "/website/precache-manifest.f7728b3a504270c98b170b8eae3cee06.js",
+    "precache-manifest.ac06dca4d5cbb9665b27274c36e3ae41.js": "/website/precache-manifest.ac06dca4d5cbb9665b27274c36e3ae41.js",
     "service-worker.js": "/website/service-worker.js",
     "static/css/2.7f1403ef.chunk.css.map": "/website/static/css/2.7f1403ef.chunk.css.map",
     "static/css/main.d79d31a3.chunk.css.map": "/website/static/css/main.d79d31a3.chunk.css.map",
-    "static/js/2.467b9d0c.chunk.js.LICENSE.txt": "/website/static/js/2.467b9d0c.chunk.js.LICENSE.txt",
+    "static/js/2.131742a6.chunk.js.LICENSE.txt": "/website/static/js/2.131742a6.chunk.js.LICENSE.txt",
     "static/media/Ricardo-Lopez-Resume.pdf": "/website/static/media/Ricardo-Lopez-Resume.d25b679f.pdf",
-    "static/media/ricardo-lopez-whitebelt-cert.pdf": "/website/static/media/ricardo-lopez-whitebelt-cert.a6f25d20.pdf"
+    "static/media/github-copilot-assessment.pdf": "/website/static/media/github-copilot-assessment.5ba3ffd7.pdf",
+    "static/media/microsoft-github-copilot.pdf": "/website/static/media/microsoft-github-copilot.1545efb9.pdf",
+    "static/media/ricardo-lopez-whitebelt-cert.pdf": "/website/static/media/ricardo-lopez-whitebelt-cert.a6f25d20.pdf",
+    "static/media/token-cost-optimization.pdf": "/website/static/media/token-cost-optimization.2fae7974.pdf"
   },
   "entrypoints": [
     "static/js/runtime-main.8b65dedb.js",
     "static/css/2.7f1403ef.chunk.css",
-    "static/js/2.467b9d0c.chunk.js",
+    "static/js/2.131742a6.chunk.js",
     "static/css/main.d79d31a3.chunk.css",
-    "static/js/main.1b9b2ad0.chunk.js"
+    "static/js/main.ebd9d52c.chunk.js"
   ]
 }
