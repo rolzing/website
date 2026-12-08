@@ -4,11 +4,19 @@ import { Document, Page } from "react-pdf";
 import ReactResizeDetector from "react-resize-detector";
 import CertificationModal from "./CertificationModal";
 import ScotiabankCert1 from "../Assets/ricardo-lopez-whitebelt-cert.pdf";
+import MicrosoftGithubCopilot from "../Assets/microsoft-github-copilot.pdf";
+import GithubCopilotAssessment from "../Assets/github-copilot-assessment.pdf";
+import TokenCostOptimization from "../Assets/token-cost-optimization.pdf";
 import { PDF_DOCUMENT_OPTIONS } from "../config/pdfConfig";
 
 import "../scss/Certifications.scss";
 
-const CERTIFICATIONS = [{ id: 1, pdf: ScotiabankCert1 }];
+const CERTIFICATIONS = [
+  { id: 1, pdf: ScotiabankCert1 },
+  { id: 2, pdf: MicrosoftGithubCopilot },
+  { id: 3, pdf: GithubCopilotAssessment },
+  { id: 4, pdf: TokenCostOptimization },
+];
 
 const ChevronIcon = ({ direction }) => (
   <svg
